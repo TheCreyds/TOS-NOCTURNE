@@ -285,14 +285,20 @@
 
     var nativeNotifications = document.getElementById("fa_notifications");
     var noticeBox = node.querySelector(".nt-userbar-notice");
-    if (nativeNotifications && noticeBox) {
-      nativeNotifications.classList.add("nt-userbar-notifications");
-      nativeNotifications.setAttribute("aria-label", "Notificaciones");
-      nativeNotifications.insertBefore(document.createRange().createContextualFragment(icon.bell), nativeNotifications.firstChild);
-      var placeholder = noticeBox.querySelector("a.nt-userbar-notifications");
-      if (placeholder) placeholder.remove();
-      noticeBox.appendChild(nativeNotifications);
-      ["notif_list", "live_notif"].forEach(function(id) { var el = document.getElementById(id); if (el) noticeBox.appendChild(el); });
+    var userNotice = noticeBox && noticeBox.querySelector(".nt-userbar-notifications");
+    if (nativeNotifications && userNotice) {
+      userNotice.addEventListener("click", function(event) {
+        event.preventDefault();
+        nativeNotifications.click();
+      });
+      var noticeObserver = new MutationObserver(function() {
+        var raw = nativeNotifications.innerText.replace(/\\s+/g, " ").trim();
+        var number = (raw.match(/\\(?\\d+\\)?/) || [""])[0].replace(/[()]/g, "");
+        var badge = userNotice.querySelector("b");
+        if (number && !badge) { badge = document.createElement("b"); userNotice.appendChild(badge); }
+        if (badge) { badge.textContent = number; badge.hidden = !number; }
+      });
+      noticeObserver.observe(nativeNotifications, {subtree:true, childList:true, characterData:true});
     }
 
     function syncIdentity() {
