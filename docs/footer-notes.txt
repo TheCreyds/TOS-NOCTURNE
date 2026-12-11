@@ -1,0 +1,6 @@
+FOOTER_BEGIN and FOOTER_END
+
+Keep the two templates separate and preserve their original content.
+Do not add extra HTML closing tags. Footer_Begin closes containers opened by overall_header. Footer_End contains native integrations and the final document closure.
+
+The visual footer styling is provided by css/nocturne.css without changing native scripts.
