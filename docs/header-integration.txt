@@ -1,0 +1,15 @@
+INTEGRATION IN overall_header
+
+1. Preserve the native Forumactif template blocks and their original order.
+2. Once the stylesheet is hosted at the confirmed GitHub Pages URL, add inside <head>, after {CSS}:
+
+<link rel="stylesheet" href="https://thecreyds.github.io/TOS-NOCTURNE/css/nocturne.css" />
+
+3. Add before </head>:
+
+<script defer src="https://thecreyds.github.io/TOS-NOCTURNE/js/nocturne.js"></script>
+
+4. Keep #site-title and #logo-desc. The current visual layer hides the image logo and styles the dynamic forum title.
+5. These GitHub Pages URLs only become live after Pages is enabled and configured to publish from the main branch. Until then, use the raw file URL only for local checking.
+
+Do not paste these integration lines into the forum until GitHub Pages hosting has been confirmed.
