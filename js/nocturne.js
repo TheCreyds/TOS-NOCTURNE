@@ -384,7 +384,7 @@
         var found = Array.from(main.querySelectorAll("a[href^='/g']")).find(function (a) { return new RegExp(race[1], "i").test(a.href + " " + a.innerText); });
         var href = found ? found.href : "/groups";
         var iconHtml = (race[1] === "licantropos" || race[1] === "brujos") ?
-          '<b class="nt-race-fallback-icon" aria-hidden="true">' + esc(race[3]) + '</span>' :
+          '<span class="nt-race-fallback-icon" aria-hidden="true">' + esc(race[3]) + '</span>' :
           '<img loading="lazy" src="https://2img.net/i.imgur.com/' + race[2] + '.png" alt="">';
         return '<a class="nt-race nt-race-' + race[1] + '" data-symbol="' + esc(race[3]) + '" href="' + esc(href) + '">' + iconHtml + '<span>' + esc(race[0]) + '</span><i aria-hidden="true"></i></a>';
       }).join("") + '</div></section>' + authHtml;
