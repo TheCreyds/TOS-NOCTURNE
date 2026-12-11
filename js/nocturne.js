@@ -287,6 +287,10 @@
     var noticeBox = node.querySelector(".nt-userbar-notice");
     if (nativeNotifications && noticeBox) {
       nativeNotifications.classList.add("nt-userbar-notifications");
+      nativeNotifications.setAttribute("aria-label", "Notificaciones");
+      nativeNotifications.insertBefore(document.createRange().createContextualFragment(icon.bell), nativeNotifications.firstChild);
+      var placeholder = noticeBox.querySelector("a.nt-userbar-notifications");
+      if (placeholder) placeholder.remove();
       noticeBox.appendChild(nativeNotifications);
       ["notif_list", "live_notif"].forEach(function(id) { var el = document.getElementById(id); if (el) noticeBox.appendChild(el); });
     }
