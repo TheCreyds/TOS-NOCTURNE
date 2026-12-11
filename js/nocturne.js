@@ -256,7 +256,29 @@
     if (toolbar && toolbar.parentNode) toolbar.parentNode.insertBefore(node, toolbar.nextSibling);
     else document.body.insertBefore(node, document.body.firstChild);
 
-    if (avatarSource && (!avatarSource.alt || avatarSource.alt.toLowerCase() === "avatar")) avatarSource.alt = name;
+    function syncIdentity() {
+      var currentWelcome = document.getElementById("fa_welcome");
+      var currentName = currentWelcome ? currentWelcome.textContent.replace(/Bienvenido\/?a\s*/i, "").trim() : "";
+      var currentMenu = document.getElementById("fa_usermenu");
+      var currentRank = currentMenu && currentMenu.querySelector("#fa_ranktitle");
+      if ((!currentName || currentName.toLowerCase() === "avatar") && currentRank) currentName = currentRank.title || currentRank.innerText || "";
+      if (!currentName || currentName.toLowerCase() === "avatar") return false;
+      var label = document.querySelector("#nt-userbar .nt-userbar-name");
+      if (label) label.textContent = currentName;
+      var initial = document.querySelector("#nt-userbar .nt-userbar-initial");
+      if (initial) initial.textContent = currentName.slice(0,1).toUpperCase();
+      var menuAvatar = currentMenu && currentMenu.querySelector("img");
+      if (menuAvatar && (!menuAvatar.alt || menuAvatar.alt.toLowerCase() === "avatar")) menuAvatar.alt = currentName;
+      return true;
+    }
+    syncIdentity();
+    var toolbarObserver = new MutationObserver(function () {
+      if (syncIdentity()) toolbarObserver.disconnect();
+    });
+    var watchedToolbar = document.getElementById("fa_toolbar") || document.body;
+    toolbarObserver.observe(watchedToolbar, {subtree:true, childList:true, characterData:true});
+    window.setTimeout(syncIdentity, 600);
+    window.setTimeout(syncIdentity, 1800);
     if (!document.querySelector('script[data-nt-multiswitch]')) {
       var script = document.createElement("script");
       script.dataset.ntMultiswitch = "true";
