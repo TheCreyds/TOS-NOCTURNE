@@ -58,14 +58,14 @@
         (meta ? '<span>' + esc(meta) + '</span>' : '') + '</a>';
     }
 
-    var forums = Array.from(main.querySelectorAll("a.forumtitle")).slice(0, 3).map(function (a) {
+    var forums = Array.from(main.querySelectorAll("a.forumtitle")).filter(function(a){return !/papelera|trash/i.test(a.innerText);}).slice(0, 3).map(function (a) {
       var row = a.closest("li.row");
       var desc = row && row.querySelector(".dterm");
       var meta = desc ? desc.innerText.replace(a.innerText, "").replace(/\s+/g, " ").trim() : "";
       return linkCard(a.innerText.trim(), a.href, meta);
     }).join("");
 
-    var latest = Array.from(main.querySelectorAll("dd.lastpost a")).filter(function(a){return a.href && a.innerText.trim();}).slice(0, 4);
+    var latest = Array.from(main.querySelectorAll("dd.lastpost a")).filter(function(a){return a.href && a.innerText.trim() && /\\/(t|d)\\d+/i.test(a.pathname);}).slice(0, 4);
     var latestHtml = latest.length ? latest.map(function(a) {
       var row = a.closest("li.row");
       var info = row && row.querySelector("dd.lastpost");
@@ -76,8 +76,12 @@
     var dateSource = Array.from(main.querySelectorAll("p")).find(function(p){return /Fecha y hora actual|Current time/i.test(p.innerText);});
     var dateText = dateSource ? dateSource.innerText.trim() : "";
     var forumNames = Array.from(main.querySelectorAll("a.forumtitle")).map(function(a){return a.innerText.trim();}).filter(Boolean);
+    var staffSeen = {};
     var staff = Array.from(main.querySelectorAll("a[href*='/g']")).filter(function(a) {
-      return /moderador|administrador|staff/i.test(a.innerText);
+      var href = a.href;
+      if (!/moderador|administrador|staff/i.test(a.innerText) || staffSeen[href]) return false;
+      staffSeen[href] = true;
+      return true;
     }).slice(0, 4);
     var staffHtml = staff.length ? staff.map(function(a){return linkCard(a.innerText.trim(),a.href,"Grupo del foro");}).join("") :
       linkCard("Grupos de usuarios", "/groups", "Consulta los grupos y sus integrantes");
