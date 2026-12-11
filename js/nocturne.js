@@ -153,10 +153,9 @@
         var cards = [1,2,3].map(function(rank,index) {
           var row = rows[index], profile = row && row.querySelector("a[href^='/u']");
           var cells = row ? Array.from(row.querySelectorAll("td")) : [];
-          var img = profile && profile.querySelector("img");
           var count = cells[5] ? cells[5].innerText.trim() : "";
           return '<a class="nt-poster-card' + (profile ? '' : ' is-empty') + '" href="' + esc(profile ? profile.href : "/memberlist?mode=overall_posters") + '">' +
-            '<b>' + rank + '°</b>' + (img ? '<img src="' + esc(img.src) + '" alt="">' : '<span class="nt-poster-monogram" aria-hidden="true">' + (profile ? esc(profile.innerText.trim().slice(0,1).toUpperCase()) : '—') + '</span>') +
+            '<b>' + rank + '°</b><span class="nt-poster-figure">' + rank + '</span>' +
             '<span class="nt-poster-name">' + esc(profile ? profile.innerText.trim() : "Sin puesto") + '</span>' +
             '<small>' + esc(count ? count + " MENSAJES" : "TOP POSTER") + '</small></a>';
         });
