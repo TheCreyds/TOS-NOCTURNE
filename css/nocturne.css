@@ -1824,3 +1824,212 @@ body#phpbb .nt-race-fallback-icon {
   color: var(--race-accent);
   font: 26px/1 "DM Sans", Arial, sans-serif;
 }
+
+
+/* Account navigation and saved-account drawer. */
+body#phpbb #nt-userbar {
+  position: relative;
+  z-index: 9000;
+  display: grid;
+  grid-template-columns: minmax(220px,1fr) auto minmax(220px,1fr);
+  align-items: center;
+  min-height: 66px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--nt-line-strong);
+  background: rgba(14,13,16,.98);
+  color: var(--nt-text);
+}
+body#phpbb .nt-userbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+body#phpbb .nt-userbar-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1px solid var(--nt-accent-hover);
+  border-radius: 50%;
+  background: var(--nt-surface-2);
+  color: var(--nt-accent-hover);
+  object-fit: cover;
+}
+body#phpbb .nt-userbar-initial { font: 600 18px "Playfair Display", Georgia, serif; }
+body#phpbb .nt-userbar-name {
+  overflow: hidden;
+  color: var(--nt-text);
+  font: 600 13px "DM Sans", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body#phpbb .nt-userbar-name:after {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 5px;
+  content: "";
+  background: var(--nt-accent-hover);
+}
+body#phpbb .nt-userbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body#phpbb .nt-userbar-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border: 1px solid var(--nt-line);
+  border-radius: 4px;
+  color: var(--nt-accent-hover);
+  transition: color var(--nt-transition), border-color var(--nt-transition), background var(--nt-transition);
+}
+body#phpbb .nt-userbar-icon svg,
+body#phpbb .nt-userbar-notifications svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body#phpbb .nt-userbar-icon:hover {
+  border-color: var(--nt-accent-hover);
+  background: var(--nt-accent-soft);
+  color: var(--nt-text);
+}
+body#phpbb .nt-userbar-notifications {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+  color: var(--nt-accent-hover);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+body#phpbb .nt-userbar-notifications b {
+  color: var(--nt-text);
+  font-size: 12px;
+}
+body#phpbb #szSw { position: relative; flex: 0 0 auto; }
+body#phpbb #szSwBtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--nt-accent-hover);
+  cursor: pointer;
+  font: 24px/1 "DM Sans", Arial, sans-serif;
+}
+body#phpbb #szSwBtn:hover { color: var(--nt-text); }
+body#phpbb #szSwPanel {
+  position: fixed;
+  z-index: 10050;
+  top: 96px;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: min(430px, 88vw);
+  flex-direction: column;
+  box-sizing: border-box;
+  border-right: 3px solid var(--nt-accent-hover);
+  background: #111013;
+  box-shadow: 16px 0 42px rgba(0,0,0,.48);
+  color: var(--nt-text);
+}
+body#phpbb #szSw.open #szSwPanel { display: flex; }
+body#phpbb #szSwHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 62px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nt-line);
+  color: var(--nt-accent-hover);
+  font: 600 12px "DM Sans", Arial, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+body#phpbb #szSwHead .actions { display:flex; align-items:center; gap:7px; }
+body#phpbb #szSwHead button {
+  display:grid;
+  place-items:center;
+  min-width:28px;
+  height:28px;
+  border:1px solid var(--nt-line);
+  background:var(--nt-surface);
+  color:var(--nt-text-soft);
+  cursor:pointer;
+}
+body#phpbb #szSwHead button:hover { border-color:var(--nt-accent-hover); color:var(--nt-text); }
+body#phpbb #szSwBody { min-height:0; overflow:auto; padding:10px; }
+body#phpbb #szSwList { display:flex; flex-direction:column; gap:7px; margin:0; padding:0; list-style:none; }
+body#phpbb #szSwList li {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:86px;
+  box-sizing:border-box;
+  padding:10px 12px;
+  border:1px solid var(--nt-line);
+  background:#19171b;
+  cursor:pointer;
+  transition:border-color var(--nt-transition),background var(--nt-transition);
+}
+body#phpbb #szSwList li:hover { border-color:var(--nt-accent-hover); background:var(--nt-accent-soft); }
+body#phpbb #szSwList li.szSw-active { border-left:4px solid var(--nt-accent-hover); cursor:default; }
+body#phpbb #szSwList img {
+  display:block;
+  flex:0 0 72px;
+  width:72px;
+  height:72px;
+  object-fit:cover;
+  background:var(--nt-surface-2);
+}
+body#phpbb #szSwList .meta { display:flex; flex-direction:column; min-width:0; gap:5px; }
+body#phpbb #szSwList .nick {
+  overflow:hidden;
+  color:var(--nt-text);
+  font:600 15px "DM Sans",Arial,sans-serif;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body#phpbb #szSwList .sub {
+  color:var(--nt-muted);
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+body#phpbb #szSwList .szSw-active .sub { color:var(--nt-accent-hover); }
+@media (max-width: 760px) {
+  body#phpbb #nt-userbar {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap:8px;
+    padding:8px 10px;
+  }
+  body#phpbb .nt-userbar-profile { grid-row:1; }
+  body#phpbb .nt-userbar-nav { grid-column:1/-1; grid-row:2; justify-content:center; }
+  body#phpbb .nt-userbar-notifications { grid-column:2; grid-row:1; }
+  body#phpbb .nt-userbar-icon { width:36px; height:36px; }
+  body#phpbb #szSwPanel { top:132px; width:min(390px,92vw); }
+}
+@media (max-width: 400px) {
+  body#phpbb .nt-userbar-nav { gap:3px; }
+  body#phpbb .nt-userbar-icon { width:32px; height:34px; }
+  body#phpbb .nt-userbar-icon svg { width:16px; height:16px; }
+  body#phpbb .nt-userbar-notifications span { display:none; }
+}
