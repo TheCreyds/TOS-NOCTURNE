@@ -214,6 +214,8 @@
     var name = welcome ? welcome.innerText.replace(/Bienvenido\/?a\s*/i, "").trim() : "";
     var profileMenu = document.getElementById("fa_usermenu");
     var avatarSource = profileMenu && profileMenu.querySelector("img");
+    var profileRank = profileMenu && profileMenu.querySelector("#fa_ranktitle");
+    if (!name && profileRank) name = profileRank.title || profileRank.innerText || "";
     if (!name && avatarSource) name = avatarSource.alt || "";
     if (!name || name.toLowerCase() === "avatar") name = "Cuenta";
     var avatar = avatarSource && avatarSource.src && !/pp-blank-thumb/i.test(avatarSource.src) ? avatarSource.src : "";
