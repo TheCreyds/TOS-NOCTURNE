@@ -1165,3 +1165,108 @@ body#phpbb #chatbox a, body#phpbb .chatbox a { color: var(--nt-accent-hover) !im
   }
   body#phpbb #main-content #picture_legend { justify-content: flex-start; }
 }
+
+
+/* ==========================================================
+   NOCTURNE — TOS Prueba community dashboard
+   Inspired by the reference board proportions, using live
+   forum links and existing Forumactif index data.
+   ========================================================== */
+body#phpbb #nt-dashboard {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--nt-text);
+}
+body#phpbb .nt-dash-intro {
+  padding: 18px 22px;
+  border: 1px solid var(--nt-line-strong);
+  border-radius: 5px;
+  background: linear-gradient(105deg, var(--nt-surface), var(--nt-bg-elevated));
+  text-align: center;
+}
+body#phpbb .nt-dash-intro > span {
+  color: var(--nt-accent-hover);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .25em;
+}
+body#phpbb .nt-dash-intro h2 {
+  margin: 4px 0;
+  color: var(--nt-text);
+  font: 500 clamp(22px, 3vw, 32px)/1.2 "Playfair Display", Georgia, serif;
+}
+body#phpbb .nt-dash-intro p { margin: 0; color: var(--nt-muted); font-size: 11px; }
+body#phpbb .nt-dash-top,
+body#phpbb .nt-dash-bottom {
+  display: grid;
+  gap: 10px;
+}
+body#phpbb .nt-dash-top { grid-template-columns: minmax(190px, .85fr) minmax(300px, 1.5fr) minmax(260px, 1.2fr); }
+body#phpbb .nt-dash-bottom { grid-template-columns: minmax(250px, 1.25fr) minmax(230px, 1fr) minmax(190px, .8fr); }
+body#phpbb .nt-dash-panel {
+  min-width: 0;
+  min-height: 160px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--nt-line-strong);
+  border-radius: 4px;
+  background: var(--nt-surface);
+}
+body#phpbb .nt-dash-panel h3 {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--nt-line);
+  background: linear-gradient(90deg, var(--nt-accent-soft), transparent), var(--nt-bg-elevated);
+  color: var(--nt-text-soft);
+  font: 600 10px/1.4 "DM Sans", Arial, sans-serif;
+  letter-spacing: .18em;
+  text-align: center;
+}
+body#phpbb .nt-dash-date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, var(--nt-accent-soft), transparent 70%), var(--nt-surface);
+}
+body#phpbb .nt-dash-date h3 { margin-bottom: 16px; }
+body#phpbb .nt-dash-date-value {
+  color: var(--nt-text);
+  font: 500 clamp(18px, 2vw, 25px)/1.4 "Playfair Display", Georgia, serif;
+}
+body#phpbb .nt-dash-date > a { margin-top: 13px; color: var(--nt-accent-hover); font-size: 10px; text-decoration: none; }
+body#phpbb .nt-dash-items { display: grid; gap: 6px; }
+body#phpbb .nt-dash-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--nt-line);
+  background: var(--nt-bg-elevated);
+  color: var(--nt-text);
+  text-decoration: none;
+  transition: border-color var(--nt-transition), background var(--nt-transition);
+}
+body#phpbb .nt-dash-link:hover { border-color: var(--nt-accent); background: var(--nt-accent-soft); }
+body#phpbb .nt-dash-link strong { overflow: hidden; color: var(--nt-text); font-size: 11px; text-overflow: ellipsis; }
+body#phpbb .nt-dash-link span { overflow: hidden; color: var(--nt-muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+body#phpbb .nt-dash-shortcut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+body#phpbb .nt-dash-shortcut-grid .nt-dash-link { min-height: 33px; justify-content: center; text-align: center; }
+body#phpbb .nt-dash-shortcut-grid .nt-dash-link strong { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 900px) {
+  body#phpbb .nt-dash-top { grid-template-columns: minmax(150px, .7fr) minmax(0, 1.3fr); }
+  body#phpbb .nt-dash-latest { grid-column: 1 / -1; }
+  body#phpbb .nt-dash-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body#phpbb .nt-dash-ranking { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  body#phpbb .nt-dash-intro { padding: 14px; }
+  body#phpbb .nt-dash-top,
+  body#phpbb .nt-dash-bottom { grid-template-columns: 1fr; }
+  body#phpbb .nt-dash-latest,
+  body#phpbb .nt-dash-ranking { grid-column: auto; }
+  body#phpbb .nt-dash-panel { min-height: 0; }
+  body#phpbb .nt-dash-date { min-height: 135px; }
+}
