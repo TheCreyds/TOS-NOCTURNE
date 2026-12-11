@@ -1460,3 +1460,16 @@ body#phpbb .nt-poster-card.is-empty { opacity: .65; }
 @media (prefers-reduced-motion: reduce) {
   body#phpbb .nt-dash-latest .nt-latest-track { animation-duration: 90s; }
 }
+
+
+/* Podium numerals echo the numbered 1st–3rd cards in the reference. */
+body#phpbb .nt-poster-card {
+  grid-template-rows: auto 1fr auto auto;
+}
+body#phpbb .nt-poster-figure {
+  display: grid;
+  place-items: center;
+  min-height: 62px;
+  color: var(--nt-text-soft);
+  font: 600 clamp(36px, 4vw, 52px)/1 "DM Sans", Arial, sans-serif;
+}
