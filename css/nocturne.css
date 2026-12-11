@@ -983,3 +983,14 @@ body#phpbb .linklist a:hover { color: var(--nt-accent-hover); }
   body#phpbb ul.topiclist.forums > li.row dd.topics dfn,
   body#phpbb ul.topiclist.forums > li.row dd.posts dfn { font-size: 7px; }
 }
+
+
+/* Forum descriptions and moderator links stay on their own readable lines. */
+body#phpbb ul.topiclist.forums > li.row .dterm .hierarchy {
+  display: block;
+}
+body#phpbb ul.topiclist.forums > li.row .dterm br {
+  display: block !important;
+  content: "";
+  margin-bottom: 3px;
+}
