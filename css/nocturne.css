@@ -642,3 +642,97 @@ html[data-nocturne="light"] body#phpbb #main-content .forumline a.forumlink,
 html[data-nocturne="light"] body#phpbb #main-content .forumline .forumlink {
   color: var(--nt-text) !important;
 }
+
+
+/* ==========================================================
+   NOCTURNE — Forumactif phpBB3 forum list (ul.topiclist)
+   Screenshot-based correction: category rows are UL/LI, not
+   .forumline table cells. Override Forumactif row backgrounds.
+   ========================================================== */
+body#phpbb ul.topiclist,
+body#phpbb ul.topiclist.forums,
+body#phpbb ul.topiclist.topics {
+  background: var(--nt-surface) !important;
+  background-image: none !important;
+  color: var(--nt-text) !important;
+}
+body#phpbb ul.topiclist.forums > li.row,
+body#phpbb ul.topiclist > li.row,
+body#phpbb .topiclist.forums li.row,
+body#phpbb .topiclist li.row {
+  background: var(--nt-surface) !important;
+  background-color: var(--nt-surface) !important;
+  background-image: none !important;
+  color: var(--nt-text-soft) !important;
+  border-top: 1px solid var(--nt-line) !important;
+}
+body#phpbb ul.topiclist.forums > li.row:hover,
+body#phpbb ul.topiclist > li.row:hover,
+body#phpbb .topiclist.forums li.row:hover,
+body#phpbb .topiclist li.row:hover {
+  background: var(--nt-surface-2) !important;
+  background-color: var(--nt-surface-2) !important;
+}
+body#phpbb ul.topiclist li.row dl,
+body#phpbb ul.topiclist li.row dt,
+body#phpbb ul.topiclist li.row dd,
+body#phpbb ul.topiclist li.row .dterm,
+body#phpbb ul.topiclist li.row .lastpost,
+body#phpbb ul.topiclist li.row .topics,
+body#phpbb ul.topiclist li.row .posts {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--nt-text-soft) !important;
+}
+body#phpbb ul.topiclist li.row a,
+body#phpbb ul.topiclist li.row a.forumtitle,
+body#phpbb ul.topiclist li.row .forumtitle a,
+body#phpbb ul.topiclist li.row .topictitle {
+  color: var(--nt-text) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+body#phpbb ul.topiclist li.row a:hover,
+body#phpbb ul.topiclist li.row a.forumtitle:hover {
+  color: var(--nt-accent-hover) !important;
+}
+body#phpbb ul.topiclist li.row .gen,
+body#phpbb ul.topiclist li.row .genmed,
+body#phpbb ul.topiclist li.row .gensmall,
+body#phpbb ul.topiclist li.row .forumdesc,
+body#phpbb ul.topiclist li.row .lastpost,
+body#phpbb ul.topiclist li.row .lastpost span {
+  color: var(--nt-muted) !important;
+}
+body#phpbb .forabg .topiclist li.row,
+body#phpbb .forumbg .topiclist li.row {
+  background: var(--nt-surface) !important;
+  background-color: var(--nt-surface) !important;
+  background-image: none !important;
+}
+body#phpbb .forabg .topiclist li.row:hover,
+body#phpbb .forumbg .topiclist li.row:hover {
+  background: var(--nt-surface-2) !important;
+}
+
+/* Make the forum list columns and separators restrained. */
+body#phpbb ul.topiclist li.row dd,
+body#phpbb ul.topiclist li.row dt {
+  border-color: var(--nt-line) !important;
+}
+body#phpbb ul.topiclist li.header,
+body#phpbb ul.topiclist li.header dl,
+body#phpbb ul.topiclist li.header dt,
+body#phpbb ul.topiclist li.header dd {
+  background: var(--nt-surface-2) !important;
+  color: var(--nt-text) !important;
+}
+html[data-nocturne="light"] body#phpbb ul.topiclist li.row {
+  background: var(--nt-surface) !important;
+  color: var(--nt-text-soft) !important;
+}
+html[data-nocturne="light"] body#phpbb ul.topiclist li.row a,
+html[data-nocturne="light"] body#phpbb ul.topiclist li.row a.forumtitle {
+  color: var(--nt-text) !important;
+}
