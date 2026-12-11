@@ -200,6 +200,64 @@
     loadPosters();
   }
 
+  function addCommunityBoard() {
+    var main = document.getElementById("main-content");
+    var legend = document.getElementById("picture_legend");
+    if (!main || !legend || document.getElementById("nt-community-board")) return;
+
+    function esc(value) {
+      return String(value || "").replace(/[&<>"]/g, function (c) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+      });
+    }
+    var headings = Array.from(main.querySelectorAll(".h3"));
+    var onlineHeading = headings.find(function (el) { return /QUIÉN ESTÁ EN LÍNEA|QUIEN ESTÁ EN LÍNEA/i.test(el.innerText); });
+    var onlineIcon = document.getElementById("i_whosonline");
+    var onlineText = onlineIcon && onlineIcon.nextElementSibling && onlineIcon.nextElementSibling.tagName === "P" ? onlineIcon.nextElementSibling : null;
+    var onlineNames = onlineText ? Array.from(onlineText.querySelectorAll("a[href^='/u']")).map(function (a) {
+      return '<a href="' + esc(a.href) + '">' + esc(a.innerText.trim()) + '</a>';
+    }) : [];
+    var memberText = onlineText ? onlineText.innerText : "";
+    var registered = memberText.split(/Usuarios registrados\s*:/i)[1] || "";
+    registered = registered.split(/Ningún miembro|Leyenda/i)[0].trim();
+    var latest = onlineNames.length ? onlineNames.slice(0, 12).join(", ") : esc(registered || "Ninguno");
+    var statLines = Array.from(main.querySelectorAll("p.page-bottom"));
+    var messages = (statLines[0] && statLines[0].querySelector("strong") || {}).innerText || "0";
+    var members = (statLines[1] && statLines[1].querySelector("strong") || {}).innerText || "0";
+    var lastMember = statLines[2] ? statLines[2].innerHTML.replace(/^.*?es\s*/i, "") : "";
+    var user = (document.querySelector("#fa_welcome, #fa_right .right, #fa_toolbar #fa_welcome") || {}).innerText || "";
+    user = user.replace(/Bienvenido\/?a\s*/i, "").trim().split(/\s+/)[0] || "Bienvenido/a";
+    var logout = document.querySelector("#logout");
+    var login = document.querySelector("#form_login");
+    var authHtml = login ? '<div class="nt-community-login">' + login.outerHTML + '</div>' :
+      '<div class="nt-community-login nt-community-session"><span>Sesión iniciada como <strong>' + esc(user) + '</strong></span><a href="/profile?mode=editprofile">Mi perfil</a>' +
+      (logout ? '<a href="' + esc(logout.href) + '">Desconectarse</a>' : '') + '</div>';
+
+    var panel = document.createElement("section");
+    panel.id = "nt-community-board";
+    panel.setAttribute("aria-label", "Comunidad y razas");
+    panel.innerHTML =
+      '<div class="nt-community-stats"><div class="nt-community-welcome"><span class="nt-community-mark" aria-hidden="true">♜</span><div><strong>' + esc(user) + '</strong><small>¡Bienvenido/a al foro!</small></div></div>' +
+      '<div class="nt-community-count"><strong>' + esc(members) + '</strong><small>MIEMBROS</small></div><div class="nt-community-count"><strong>' + esc(messages) + '</strong><small>MENSAJES</small></div>' +
+      '<div class="nt-community-latest"><h3>ÚLTIMOS CONECTADOS</h3><p>' + latest + '</p></div></div>' +
+      '<section class="nt-races" aria-label="Razas"><h2><span>RAZAS</span></h2><div class="nt-race-grid">' +
+      [
+        ["Vampiros","vampiros","jC1ZyK1"],["Licántropos","licantropos","7pY6xg8"],["Híbridos","hibridos","ssitnnp"],["Brujos","brujos","U48S0r6"],
+        ["Cazadores","cazadores","ATYpNGs"],["Humanos","humanos","U2Ym0ZB"],["Ángeles","angeles","rZmEgEi"],["Caídos","caidos","nUJ197H"]
+      ].map(function (race) {
+        var found = Array.from(main.querySelectorAll("a[href^='/g']")).find(function (a) { return new RegExp(race[1], "i").test(a.href + " " + a.innerText); });
+        var href = found ? found.href : "/groups";
+        return '<a class="nt-race nt-race-' + race[1] + '" href="' + esc(href) + '"><img loading="lazy" src="https://2img.net/i.imgur.com/' + race[2] + '.png" alt=""><span>' + esc(race[0]) + '</span><i aria-hidden="true"></i></a>';
+      }).join("") + '</div></section>' + authHtml;
+    legend.parentNode.insertBefore(panel, legend);
+
+    if (onlineHeading) onlineHeading.classList.add("nt-native-hidden");
+    if (onlineIcon) onlineIcon.classList.add("nt-native-hidden");
+    if (onlineText) onlineText.classList.add("nt-native-hidden");
+    headings.filter(function (el) { return /ESTADÍSTICAS/i.test(el.innerText); }).forEach(function (el) { el.classList.add("nt-native-hidden"); });
+    statLines.forEach(function (el) { el.classList.add("nt-native-hidden"); });
+  }
+
   function initIndex() {
     addDashboard();
   }
