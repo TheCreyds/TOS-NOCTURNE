@@ -1270,3 +1270,193 @@ body#phpbb .nt-dash-shortcut-grid .nt-dash-link strong { font-size: 9px; letter-
   body#phpbb .nt-dash-panel { min-height: 0; }
   body#phpbb .nt-dash-date { min-height: 135px; }
 }
+
+
+/* ==========================================================
+   NOCTURNE — closer TOS RPG dashboard panel proportions
+   ========================================================== */
+body#phpbb .nt-dash-top {
+  grid-template-columns: minmax(190px, .85fr) minmax(300px, 1.5fr) minmax(260px, 1.2fr);
+}
+body#phpbb .nt-dash-bottom {
+  grid-template-columns: minmax(250px, 1fr) minmax(350px, 1.15fr) minmax(250px, .78fr);
+}
+body#phpbb .nt-dash-latest { min-height: 254px; }
+body#phpbb .nt-dash-latest .nt-latest-window {
+  height: 176px;
+  overflow: hidden;
+  border: 1px solid var(--nt-line);
+  background: var(--nt-bg-elevated);
+}
+body#phpbb .nt-dash-latest .nt-latest-track {
+  display: flex;
+  flex-direction: column;
+  animation: nt-dash-latest-scroll 30s linear infinite;
+  will-change: transform;
+}
+body#phpbb .nt-dash-latest:hover .nt-latest-track { animation-play-state: paused; }
+body#phpbb .nt-dash-latest .nt-latest-track.is-static { animation: none; }
+body#phpbb .nt-topic-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0,1fr);
+  align-items: stretch;
+  gap: 12px;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: 8px;
+  border-bottom: 1px solid var(--nt-line-strong);
+  background: var(--nt-surface);
+  color: var(--nt-text);
+  text-decoration: none;
+}
+body#phpbb .nt-topic-card:hover { background: var(--nt-accent-soft); }
+body#phpbb .nt-topic-avatar {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  background: var(--nt-surface-2);
+  color: var(--nt-accent-hover);
+  font: 600 20px "Playfair Display", Georgia, serif;
+}
+body#phpbb .nt-topic-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 5px;
+}
+body#phpbb .nt-topic-info strong {
+  overflow: hidden;
+  color: var(--nt-text);
+  font: 600 12px "Playfair Display", Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#phpbb .nt-topic-info small {
+  overflow: hidden;
+  color: var(--nt-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes nt-dash-latest-scroll {
+  to { transform: translateY(-50%); }
+}
+body#phpbb .nt-dash-staff { min-height: 170px; }
+body#phpbb .nt-staff-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 7px;
+}
+body#phpbb .nt-staff-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 106px;
+  padding: 8px 6px 7px;
+  border: 1px solid var(--nt-line);
+  background: var(--nt-bg-elevated);
+  color: var(--nt-text);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color var(--nt-transition), background var(--nt-transition);
+}
+body#phpbb .nt-staff-card:hover { border-color: var(--nt-accent); background: var(--nt-accent-soft); }
+body#phpbb .nt-staff-avatar {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  background: var(--nt-surface-2);
+  color: var(--nt-accent-hover);
+  font: 600 25px "Playfair Display", Georgia, serif;
+}
+body#phpbb .nt-staff-card strong {
+  overflow: hidden;
+  margin-top: 5px;
+  color: var(--nt-text-soft);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#phpbb .nt-staff-card small {
+  overflow: hidden;
+  color: var(--nt-muted);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#phpbb .nt-staff-card.is-empty { opacity: .72; }
+body#phpbb .nt-dash-ranking { min-height: 170px; }
+body#phpbb .nt-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+}
+body#phpbb .nt-poster-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 124px;
+  padding: 6px 4px 5px;
+  border: 1px solid var(--nt-line);
+  background: var(--nt-bg-elevated);
+  color: var(--nt-text);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color var(--nt-transition), background var(--nt-transition);
+}
+body#phpbb .nt-poster-card:hover { border-color: var(--nt-accent); background: var(--nt-accent-soft); }
+body#phpbb .nt-poster-card > b {
+  color: var(--nt-text-soft);
+  font: 600 9px "Playfair Display", Georgia, serif;
+}
+body#phpbb .nt-poster-card img,
+body#phpbb .nt-poster-monogram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  overflow: hidden;
+  background: var(--nt-surface-2);
+  color: var(--nt-accent-hover);
+  font: 600 32px "DM Sans", Arial, sans-serif;
+}
+body#phpbb .nt-poster-name {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--nt-text-soft);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#phpbb .nt-poster-card small {
+  overflow: hidden;
+  color: var(--nt-muted);
+  font-size: 7px;
+  letter-spacing: .1em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#phpbb .nt-poster-card.is-empty { opacity: .65; }
+@media (max-width: 1000px) {
+  body#phpbb .nt-dash-top { grid-template-columns: minmax(160px,.75fr) minmax(0,1.25fr); }
+  body#phpbb .nt-dash-latest { grid-column: 1 / -1; }
+  body#phpbb .nt-dash-bottom { grid-template-columns: minmax(220px,1fr) minmax(300px,1.25fr); }
+  body#phpbb .nt-dash-ranking { grid-column: 1 / -1; }
+  body#phpbb .nt-poster-grid { grid-template-columns: repeat(3,minmax(90px,1fr)); }
+}
+@media (max-width: 620px) {
+  body#phpbb .nt-dash-bottom { grid-template-columns: 1fr; }
+  body#phpbb .nt-dash-ranking { grid-column: auto; }
+  body#phpbb .nt-staff-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body#phpbb .nt-staff-card { min-height: 94px; }
+  body#phpbb .nt-staff-avatar { min-height: 54px; }
+  body#phpbb .nt-poster-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body#phpbb .nt-dash-latest .nt-latest-track { animation-duration: 90s; }
+}
