@@ -65,7 +65,7 @@
       return linkCard(a.innerText.trim(), a.href, meta);
     }).join("");
 
-    var latest = Array.from(main.querySelectorAll("dd.lastpost a")).filter(function(a){return a.href && a.innerText.trim() && /\\/(t|d)\\d+/i.test(a.pathname);}).slice(0, 4);
+    var latest = Array.from(main.querySelectorAll("dd.lastpost a")).filter(function(a){return a.href && a.innerText.trim() && /\/(t|d)\d+/i.test(a.pathname);}).slice(0, 4);
     var latestHtml = latest.length ? latest.map(function(a) {
       var row = a.closest("li.row");
       var info = row && row.querySelector("dd.lastpost");
