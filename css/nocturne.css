@@ -994,3 +994,174 @@ body#phpbb ul.topiclist.forums > li.row .dterm br {
   content: "";
   margin-bottom: 3px;
 }
+
+
+/* ==========================================================
+   NOCTURNE — Community, activity and statistics area
+   A compact community panel below the forum index.
+   ========================================================== */
+body#phpbb #main-content .linklist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0;
+  padding: 0;
+}
+body#phpbb #main-content .linklist li {
+  margin: 0;
+  padding: 0;
+}
+body#phpbb #main-content .linklist a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--nt-line);
+  border-radius: 3px;
+  background: var(--nt-surface);
+  color: var(--nt-text-soft) !important;
+  font-size: 10px;
+  text-decoration: none;
+}
+body#phpbb #main-content .linklist a:hover {
+  border-color: var(--nt-accent);
+  background: var(--nt-accent-soft);
+  color: var(--nt-text) !important;
+}
+body#phpbb #main-content .h3:has(a[href*="viewonline"]),
+body#phpbb #main-content .h3:has(a[href*="statistics"]) {
+  position: relative;
+  margin: 22px 0 0 !important;
+  padding: 13px 17px !important;
+  border: 1px solid var(--nt-line-strong);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background:
+    linear-gradient(90deg, var(--nt-accent-soft), transparent 55%),
+    var(--nt-surface-2);
+  color: var(--nt-text) !important;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  letter-spacing: .04em;
+}
+body#phpbb #main-content .h3:has(a[href*="viewonline"]) a,
+body#phpbb #main-content .h3:has(a[href*="statistics"]) a {
+  color: var(--nt-text) !important;
+  text-decoration: none;
+}
+body#phpbb #main-content .h3:has(a[href*="viewonline"]) a:before {
+  content: "◉";
+  margin-right: 10px;
+  color: var(--nt-accent-hover);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+body#phpbb #main-content #i_whosonline { display: none; }
+body#phpbb #main-content .h3:has(a[href*="viewonline"]) + #i_whosonline + p {
+  display: block;
+  box-sizing: border-box;
+  margin: 0 0 18px !important;
+  padding: 18px 20px !important;
+  border: 1px solid var(--nt-line-strong);
+  border-radius: 0 0 6px 6px;
+  background: var(--nt-surface);
+  color: var(--nt-text-soft) !important;
+  font-size: 12px;
+  line-height: 1.85;
+}
+body#phpbb #main-content .h3:has(a[href*="viewonline"]) + #i_whosonline + p em {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 9px;
+  border: 1px solid var(--nt-line);
+  border-radius: 3px;
+  background: var(--nt-surface-2);
+  color: var(--nt-muted);
+  font-size: 10px;
+  font-style: normal;
+}
+body#phpbb #main-content .usr_grp_clr,
+body#phpbb #main-content .usr_grp_clr strong,
+body#phpbb #main-content .group-2.color-groups {
+  color: var(--nt-accent-hover) !important;
+}
+body#phpbb #main-content .h3:has(a[href*="statistics"]) {
+  margin-top: 20px !important;
+}
+body#phpbb #main-content .h3:has(a[href*="statistics"]) ~ p.page-bottom {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(33.333% - 8px);
+  min-height: 76px;
+  margin: 0 8px 18px 0 !important;
+  padding: 13px 15px !important;
+  vertical-align: top;
+  border: 1px solid var(--nt-line-strong);
+  border-radius: 0 0 5px 5px;
+  background: var(--nt-surface);
+  color: var(--nt-muted) !important;
+  font-size: 10px;
+  line-height: 1.6;
+}
+body#phpbb #main-content .h3:has(a[href*="statistics"]) ~ p.page-bottom strong {
+  color: var(--nt-text) !important;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+}
+body#phpbb #main-content .h3:has(a[href*="statistics"]) ~ p.page-bottom a {
+  color: var(--nt-accent-hover) !important;
+}
+body#phpbb #main-content #picture_legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 20px;
+  padding: 12px;
+  border: 1px solid var(--nt-line);
+  border-radius: 5px;
+  background: var(--nt-surface);
+  list-style: none;
+}
+body#phpbb #main-content #picture_legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--nt-line);
+  border-radius: 3px;
+  background: var(--nt-surface-2);
+  color: var(--nt-text-soft);
+  font-size: 10px;
+}
+body#phpbb #main-content #picture_legend img { max-width: 20px; max-height: 20px; }
+body#phpbb #chatbox, body#phpbb .chatbox, body#phpbb #cp-main .chatbox,
+body#phpbb #chatbox_header, body#phpbb #chatbox_footer,
+body#phpbb #chatbox_main_options, body#phpbb #chatbox_members,
+body#phpbb #chatbox_members_list, body#phpbb #chatbox_messages {
+  color: var(--nt-text-soft) !important;
+  border-color: var(--nt-line-strong) !important;
+  background: var(--nt-surface) !important;
+}
+body#phpbb #chatbox_header, body#phpbb #chatbox_footer {
+  padding: 10px 14px;
+  color: var(--nt-text) !important;
+  background: var(--nt-surface-2) !important;
+}
+body#phpbb #chatbox a, body#phpbb .chatbox a { color: var(--nt-accent-hover) !important; }
+@media (max-width: 700px) {
+  body#phpbb #main-content .h3:has(a[href*="viewonline"]) + #i_whosonline + p {
+    padding: 14px !important;
+  }
+  body#phpbb #main-content .h3:has(a[href*="statistics"]) ~ p.page-bottom {
+    width: 100%;
+    min-height: 58px;
+    margin-right: 0 !important;
+    border-radius: 4px;
+  }
+  body#phpbb #main-content #picture_legend { justify-content: flex-start; }
+}
