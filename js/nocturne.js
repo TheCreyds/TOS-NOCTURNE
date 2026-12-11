@@ -226,7 +226,7 @@
     var messages = (statLines[0] && statLines[0].querySelector("strong") || {}).innerText || "0";
     var members = (statLines[1] && statLines[1].querySelector("strong") || {}).innerText || "0";
     var lastMember = statLines[2] ? statLines[2].innerHTML.replace(/^.*?es\s*/i, "") : "";
-    var user = (document.querySelector("#fa_welcome, #fa_right .right, #fa_toolbar #fa_welcome") || {}).innerText || "";
+    var user = (document.querySelector("#fa_welcome, #fa_toolbar, #fa_right .right") || {}).innerText || "";
     user = user.replace(/Bienvenido\/?a\s*/i, "").trim().split(/\s+/)[0] || "Bienvenido/a";
     var logout = document.querySelector("#logout");
     var login = document.querySelector("#form_login");
@@ -243,13 +243,24 @@
       '<div class="nt-community-latest"><h3>ÚLTIMOS CONECTADOS</h3><p>' + latest + '</p></div></div>' +
       '<section class="nt-races" aria-label="Razas"><h2><span>RAZAS</span></h2><div class="nt-race-grid">' +
       [
-        ["Vampiros","vampiros","jC1ZyK1"],["Licántropos","licantropos","7pY6xg8"],["Híbridos","hibridos","ssitnnp"],["Brujos","brujos","U48S0r6"],
-        ["Cazadores","cazadores","ATYpNGs"],["Humanos","humanos","U2Ym0ZB"],["Ángeles","angeles","rZmEgEi"],["Caídos","caidos","nUJ197H"]
+        ["Vampiros","vampiros","jC1ZyK1","⌁"],["Licántropos","licantropos","7pY6xg8","☾"],["Híbridos","hibridos","ssitnnp","☽"],["Brujos","brujos","U48S0r6","✧"],
+        ["Cazadores","cazadores","ATYpNGs","⌖"],["Humanos","humanos","U2Ym0ZB","☼"],["Ángeles","angeles","rZmEgEi","♆"],["Caídos","caidos","nUJ197H","♜"]
       ].map(function (race) {
         var found = Array.from(main.querySelectorAll("a[href^='/g']")).find(function (a) { return new RegExp(race[1], "i").test(a.href + " " + a.innerText); });
         var href = found ? found.href : "/groups";
-        return '<a class="nt-race nt-race-' + race[1] + '" href="' + esc(href) + '"><img loading="lazy" src="https://2img.net/i.imgur.com/' + race[2] + '.png" alt=""><span>' + esc(race[0]) + '</span><i aria-hidden="true"></i></a>';
+        return '<a class="nt-race nt-race-' + race[1] + '" data-symbol="' + esc(race[3]) + '" href="' + esc(href) + '"><img loading="lazy" src="https://2img.net/i.imgur.com/' + race[2] + '.png" alt=""><span>' + esc(race[0]) + '</span><i aria-hidden="true"></i></a>';
       }).join("") + '</div></section>' + authHtml;
+    Array.from(panel.querySelectorAll(".nt-race img")).forEach(function (image) {
+      image.addEventListener("error", function () {
+        var tile = image.closest(".nt-race");
+        if (!tile || tile.querySelector(".nt-race-fallback-icon")) return;
+        var icon = document.createElement("span");
+        icon.className = "nt-race-fallback-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = tile.getAttribute("data-symbol") || "✦";
+        image.replaceWith(icon);
+      });
+    });
     legend.parentNode.insertBefore(panel, legend);
 
     if (onlineHeading) onlineHeading.classList.add("nt-native-hidden");
