@@ -551,3 +551,94 @@ body#phpbb #page-body .module { margin-bottom: 14px; }
   body#phpbb #page-header .headerbar:after { display: none !important; }
   body#phpbb #page-header .navbar .navlinks { gap: 0 10px !important; }
 }
+
+
+/* ==========================================================
+   NOCTURNE — Forumactif index rows: contrast + dark surfaces
+   Target the actual table cells and their nested text elements.
+   ========================================================== */
+body#phpbb #main-content table,
+body#phpbb #main-content table.forumline,
+body#phpbb #main-content .forumline {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: var(--nt-surface) !important;
+  color: var(--nt-text) !important;
+}
+
+/* The pale blue blocks visible on the index are native row cells. */
+body#phpbb #main-content .forumline tr,
+body#phpbb #main-content .forumline td,
+body#phpbb #main-content .forumline td.row1,
+body#phpbb #main-content .forumline td.row2,
+body#phpbb #main-content .forumline td.row3,
+body#phpbb #main-content .forumline .row1,
+body#phpbb #main-content .forumline .row2,
+body#phpbb #main-content .forumline .row3,
+body#phpbb #main-content td.row1,
+body#phpbb #main-content td.row2,
+body#phpbb #main-content td.row3 {
+  background-color: var(--nt-surface) !important;
+  background-image: none !important;
+  color: var(--nt-text-soft) !important;
+  border-color: var(--nt-line) !important;
+}
+
+/* Slightly separate each forum row without bringing back pale panels. */
+body#phpbb #main-content .forumline tr td {
+  border-top: 1px solid var(--nt-line) !important;
+}
+body#phpbb #main-content .forumline tr:hover td,
+body#phpbb #main-content .forumline td.row1:hover,
+body#phpbb #main-content .forumline td.row2:hover {
+  background-color: var(--nt-surface-2) !important;
+}
+
+/* Forum names must be clearly readable; descriptions stay secondary. */
+body#phpbb #main-content .forumline a.forumlink,
+body#phpbb #main-content .forumline .forumlink,
+body#phpbb #main-content .forumline a.gen,
+body#phpbb #main-content .forumline a.genmed,
+body#phpbb #main-content .forumline a.gensmall {
+  color: var(--nt-text) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+body#phpbb #main-content .forumline a.forumlink:hover,
+body#phpbb #main-content .forumline .forumlink:hover {
+  color: var(--nt-accent-hover) !important;
+}
+body#phpbb #main-content .forumline .gen,
+body#phpbb #main-content .forumline .genmed,
+body#phpbb #main-content .forumline .gensmall,
+body#phpbb #main-content .forumline .forumdesc,
+body#phpbb #main-content .forumline span {
+  color: var(--nt-text-soft) !important;
+}
+body#phpbb #main-content .forumline .gensmall {
+  color: var(--nt-muted) !important;
+}
+
+/* Preserve the category heading as a distinct, darker title strip. */
+body#phpbb #main-content .forumline th,
+body#phpbb #main-content .forumline .catHead,
+body#phpbb #main-content .forumline .cathead,
+body#phpbb #main-content .forumline .secondarytitle {
+  background: var(--nt-surface-2) !important;
+  color: var(--nt-text) !important;
+  border-color: var(--nt-line-strong) !important;
+}
+
+/* Light theme remains intentionally light, with readable text. */
+html[data-nocturne="light"] body#phpbb #main-content .forumline tr,
+html[data-nocturne="light"] body#phpbb #main-content .forumline td,
+html[data-nocturne="light"] body#phpbb #main-content .forumline td.row1,
+html[data-nocturne="light"] body#phpbb #main-content .forumline td.row2,
+html[data-nocturne="light"] body#phpbb #main-content .forumline td.row3 {
+  background-color: var(--nt-surface) !important;
+  color: var(--nt-text-soft) !important;
+}
+html[data-nocturne="light"] body#phpbb #main-content .forumline a.forumlink,
+html[data-nocturne="light"] body#phpbb #main-content .forumline .forumlink {
+  color: var(--nt-text) !important;
+}
