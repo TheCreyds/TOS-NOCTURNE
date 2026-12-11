@@ -39,6 +39,7 @@
     document.body.appendChild(button);
     applyTheme(root.getAttribute("data-nocturne") || getPreferredTheme());
     addDashboard();
+    addCommunityBoard();
   }
 
 
