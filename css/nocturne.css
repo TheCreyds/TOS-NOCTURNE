@@ -2033,3 +2033,64 @@ body#phpbb #szSwList .szSw-active .sub { color:var(--nt-accent-hover); }
   body#phpbb .nt-userbar-icon svg { width:16px; height:16px; }
   body#phpbb .nt-userbar-notifications span { display:none; }
 }
+
+
+/* Native Forumactif notification dropdown integrated into the NOCTURNE userbar. */
+body#phpbb #page-header .navbar.nt-legacy-navbar { display:none !important; }
+body#phpbb .nt-userbar-notice { position:relative; justify-self:end; }
+body#phpbb .nt-userbar-notice #fa_notifications { cursor:pointer; }
+body#phpbb .nt-userbar-notice #notif_list {
+  position:absolute !important; z-index:10060 !important; top:calc(100% + 18px) !important; right:-16px !important; left:auto !important;
+  width:min(430px,94vw) !important; max-height:min(70vh,650px) !important; overflow:auto !important;
+  border:1px solid var(--nt-line-strong) !important; border-top:3px solid var(--nt-accent-hover) !important;
+  background:rgba(17,16,19,.98) !important; box-shadow:0 16px 40px rgba(0,0,0,.52) !important; color:var(--nt-text) !important;
+}
+body#phpbb .nt-userbar-notice #notif_list a { color:var(--nt-text-soft) !important; }
+body#phpbb .nt-userbar-notice #notif_list a:hover { background:var(--nt-accent-soft) !important; }
+body#phpbb .nt-userbar-notice #live_notif { display:none; }
+body#phpbb .nt-userbar-notifications { border:0 !important; background:transparent !important; }
+
+/* Sun/moon toggle uses the same accent colors as the rest of the skin. */
+body#phpbb #nocturne-theme-toggle { display:flex; align-items:center; gap:8px; }
+body#phpbb #nocturne-theme-toggle svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+body#phpbb[data-nocturne="dark"] #nocturne-theme-toggle .nt-theme-sun { display:block; }
+body#phpbb[data-nocturne="dark"] #nocturne-theme-toggle .nt-theme-moon { display:none; }
+body#phpbb[data-nocturne="light"] #nocturne-theme-toggle .nt-theme-sun { display:none; }
+body#phpbb[data-nocturne="light"] #nocturne-theme-toggle .nt-theme-moon { display:block; }
+
+/* Editable local community calendar. */
+body#phpbb #nt-calendar {
+  margin:0 0 18px; padding:18px; border:1px solid var(--nt-line-strong);
+  background:linear-gradient(135deg,rgba(120,53,77,.10),transparent 50%),var(--nt-bg-elevated); color:var(--nt-text);
+}
+body#phpbb #nt-calendar > header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 0 14px; border-bottom:1px solid var(--nt-line); }
+body#phpbb #nt-calendar > header span { color:var(--nt-accent-hover); font-size:8px; letter-spacing:.22em; }
+body#phpbb #nt-calendar > header h2 { margin:5px 0 0; color:var(--nt-text); font:600 22px "Playfair Display",Georgia,serif; }
+body#phpbb #nt-calendar > header a { color:var(--nt-accent-hover); font-size:10px; text-decoration:none; }
+body#phpbb .nt-cal-layout { display:grid; grid-template-columns:minmax(260px,.85fr) minmax(300px,1.15fr); gap:18px; padding-top:16px; }
+body#phpbb .nt-cal-month,.nt-cal-editor { min-width:0; padding:14px; border:1px solid var(--nt-line); background:rgba(12,11,14,.42); }
+body#phpbb .nt-cal-controls { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+body#phpbb .nt-cal-controls strong { color:var(--nt-accent-hover); font:600 16px "DM Sans",Arial,sans-serif; text-transform:capitalize; }
+body#phpbb .nt-cal-controls button,.nt-cal-editor button { border:1px solid var(--nt-line); background:var(--nt-surface); color:var(--nt-accent-hover); cursor:pointer; }
+body#phpbb .nt-cal-controls button { width:30px; height:30px; font-size:20px; }
+body#phpbb .nt-cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; text-align:center; }
+body#phpbb .nt-cal-weekdays { margin-bottom:5px; color:var(--nt-muted); font-size:9px; }
+body#phpbb .nt-cal-days button,.nt-cal-days .is-blank { display:grid; place-items:center; min-width:0; aspect-ratio:1; border:1px solid transparent; background:var(--nt-surface); color:var(--nt-text-soft); font-size:11px; }
+body#phpbb .nt-cal-days button { cursor:pointer; }
+body#phpbb .nt-cal-days button:hover,.nt-cal-days button.is-selected { border-color:var(--nt-accent-hover); background:var(--nt-accent-soft); color:var(--nt-text); }
+body#phpbb .nt-cal-days button.is-today { box-shadow:inset 0 -2px var(--nt-accent-hover); }
+body#phpbb .nt-cal-days button.has-event:after { width:4px; height:4px; margin-top:-3px; border-radius:50%; background:var(--nt-accent-hover); content:""; }
+body#phpbb .nt-cal-editor h3 { margin:0 0 10px; color:var(--nt-accent-hover); font:600 15px "Playfair Display",Georgia,serif; text-transform:capitalize; }
+body#phpbb .nt-cal-events { display:grid; gap:6px; margin-bottom:12px; }
+body#phpbb .nt-cal-events article { display:flex; align-items:center; gap:7px; padding:9px; border:1px solid var(--nt-line); background:var(--nt-surface); }
+body#phpbb .nt-cal-events article div { flex:1; }
+body#phpbb .nt-cal-events article strong { color:var(--nt-text); font-size:11px; }
+body#phpbb .nt-cal-events article p,.nt-cal-empty { margin:4px 0 0; color:var(--nt-muted); font-size:10px; }
+body#phpbb .nt-cal-events article button,.nt-cal-editor form button { padding:6px 9px; font-size:9px; }
+body#phpbb .nt-cal-editor form { display:grid; grid-template-columns:1fr 150px; gap:8px; }
+body#phpbb .nt-cal-editor form label { display:grid; gap:4px; color:var(--nt-muted); font-size:9px; }
+body#phpbb .nt-cal-editor form label:first-child,.nt-cal-editor form label:nth-child(3) { grid-column:1/-1; }
+body#phpbb .nt-cal-editor input,.nt-cal-editor textarea { width:100%; box-sizing:border-box; padding:7px; border:1px solid var(--nt-line); background:var(--nt-surface); color:var(--nt-text); font:11px "DM Sans",Arial,sans-serif; }
+body#phpbb .nt-cal-editor form p { grid-column:1/-1; margin:0; color:var(--nt-muted); font-size:8px; }
+body#phpbb .nt-cal-editor form button { justify-self:start; background:var(--nt-accent-soft); color:var(--nt-text); }
+@media(max-width:700px) { body#phpbb .nt-cal-layout { grid-template-columns:1fr; } body#phpbb #nt-calendar { padding:12px; } }
