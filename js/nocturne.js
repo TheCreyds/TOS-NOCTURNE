@@ -40,6 +40,7 @@
     applyTheme(root.getAttribute("data-nocturne") || getPreferredTheme());
     addDashboard();
     addCommunityBoard();
+    addUserbar();
   }
 
 
@@ -199,6 +200,62 @@
     }
     loadLatest();
     loadPosters();
+  }
+
+  function addUserbar() {
+    if (document.getElementById("nt-userbar")) return;
+    var toolbar = document.getElementById("fa_toolbar");
+    var welcome = document.getElementById("fa_welcome");
+    var name = welcome ? welcome.innerText.replace(/Bienvenido\/?a\s*/i, "").trim() : "";
+    var profileMenu = document.getElementById("fa_usermenu");
+    var avatarSource = profileMenu && profileMenu.querySelector("img");
+    if (!name && avatarSource) name = avatarSource.alt || "";
+    if (!name || name.toLowerCase() === "avatar") name = "Cuenta";
+    var avatar = avatarSource && avatarSource.src && !/pp-blank-thumb/i.test(avatarSource.src) ? avatarSource.src : "";
+    var notifications = document.getElementById("fa_notifications");
+    var notifyText = notifications ? notifications.innerText.replace(/\s+/g, " ").trim() : "NOTIFICACIONES";
+    var notifyCount = (notifyText.match(/\(?\d+\)?/) || [""])[0];
+    var logout = document.getElementById("logout");
+    var icon = {
+      home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>',
+      people: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg>',
+      forum: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>',
+      settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1A8 8 0 0 1 7.4 13l-1.7-.8.9-2.6 1.8.2a8 8 0 0 1 1.3-1.3l-.2-1.8 2.6-.9.8 1.7a8 8 0 0 1 1.8 0l.8-1.7 2.6.9-.2 1.8a8 8 0 0 1 1.3 1.3l1.8-.2.9 2.6-1.7.8a8 8 0 0 1-.7 2z"/></svg>',
+      activity: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 3 3 6-7"/></svg>',
+      exit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18h-8"/></svg>',
+      bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>'
+    };
+    function navLink(href, label, svg) {
+      return '<a class="nt-userbar-icon" href="' + esc(href) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + svg + '</a>';
+    }
+    var accountMarkup = '<div id="szSw"><button id="szSwBtn" type="button" title="Multicuentas" data-role="toggle" aria-label="Abrir multicuentas">⇄</button><div id="szSwPanel"><div id="szSwHead"><b>Multicuentas</b><div class="actions"><button type="button" data-act="saveCurrent" title="Guardar cuenta">＋</button><button type="button" data-act="deleteCurrent" title="Borrar cuenta">⌫</button><button type="button" data-act="close" title="Cerrar">×</button></div></div><div id="szSwBody"><ul id="szSwList"></ul></div></div></div>';
+    var node = document.createElement("section");
+    node.id = "nt-userbar";
+    node.setAttribute("aria-label", "Barra de usuario");
+    node.innerHTML =
+      '<div class="nt-userbar-profile">' + accountMarkup +
+        (avatar ? '<img class="nt-userbar-avatar" src="' + esc(avatar) + '" alt="">' : '<span class="nt-userbar-avatar nt-userbar-initial">' + esc(name.slice(0,1).toUpperCase()) + '</span>') +
+        '<a class="nt-userbar-name" href="/profile?mode=editprofile">' + esc(name) + '</a></div>' +
+      '<nav class="nt-userbar-nav" aria-label="Accesos del usuario">' +
+        navLink("/", "Inicio", icon.home) +
+        navLink("/memberlist", "Miembros", icon.people) +
+        navLink("/privmsg?folder=inbox", "Mensajes", icon.forum) +
+        navLink("/profile?mode=editprofile&page_profil=preferences", "Preferencias", icon.settings) +
+        navLink("/search?search_id=newposts", "Actividad reciente", icon.activity) +
+        (logout ? navLink(logout.href, "Desconectarse", icon.exit) : navLink("/login?connexion", "Conectarse", icon.exit)) +
+      '</nav><a class="nt-userbar-notifications" href="/profile?mode=editprofile&page_profil=notifications">' + icon.bell +
+        '<span>' + esc(notifyText.replace(/\(?\d+\)?/, "").trim() || "NOTIFICACIONES") + '</span>' +
+        (notifyCount ? '<b>' + esc(notifyCount.replace(/[()]/g, "")) + '</b>' : '') + '</a>';
+    if (toolbar && toolbar.parentNode) toolbar.parentNode.insertBefore(node, toolbar.nextSibling);
+    else document.body.insertBefore(node, document.body.firstChild);
+
+    if (avatarSource && !/pp-blank-thumb/i.test(avatarSource.src)) avatarSource.alt = name;
+    if (!document.querySelector('script[data-nt-multiswitch]')) {
+      var script = document.createElement("script");
+      script.dataset.ntMultiswitch = "true";
+      script.src = "https://cdn.jsdelivr.net/gh/SkinZ-Mis/FA@main/MultiSwitch.js";
+      document.body.appendChild(script);
+    }
   }
 
   function addCommunityBoard() {
