@@ -336,3 +336,218 @@ input.button:hover, input.button1:hover, input.button2:hover {
   .post .postbody { padding: 16px; }
   #nocturne-theme-toggle { right: 12px; bottom: 12px; padding: 9px 12px; }
 }
+
+
+/* ==========================================================
+   NOCTURNE — visual correction pass for Forumactif phpBB3
+   Stronger selectors for the native Forumactif index markup
+   ========================================================== */
+
+/* Wider, more intentional page frame */
+body#phpbb #wrap {
+  width: min( calc(100% - 64px), 1180px ) !important;
+  max-width: 1180px !important;
+  margin: 22px auto 48px !important;
+}
+body#phpbb #page-header { margin-bottom: 18px !important; }
+body#phpbb #page-body { margin-top: 0 !important; }
+
+/* Header: less empty, stronger typography and burgundy detail */
+body#phpbb #page-header .headerbar {
+  min-height: 190px !important;
+  border-radius: 8px !important;
+  border-color: var(--nt-line-strong) !important;
+  background:
+    radial-gradient(ellipse at 88% 20%, rgba(120,53,77,.28), transparent 38%),
+    linear-gradient(115deg, #111014 0%, #171419 58%, #21171d 100%) !important;
+}
+html[data-nocturne="light"] body#phpbb #page-header .headerbar {
+  background:
+    radial-gradient(ellipse at 88% 20%, rgba(120,53,77,.13), transparent 38%),
+    linear-gradient(115deg, #fffdfc 0%, #f7f1f2 58%, #eee4e7 100%) !important;
+}
+body#phpbb #page-header .headerbar > .inner {
+  padding: 36px 58px !important;
+}
+body#phpbb #page-header #logo-desc {
+  gap: 11px !important;
+}
+body#phpbb #page-header #site-title {
+  display: block !important;
+  color: var(--nt-text) !important;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(42px, 5vw, 62px) !important;
+  font-weight: 600 !important;
+  letter-spacing: .16em !important;
+  line-height: 1.05 !important;
+  text-transform: uppercase !important;
+}
+body#phpbb #page-header #logo-desc p {
+  color: var(--nt-muted) !important;
+  font-size: 10px !important;
+  letter-spacing: .32em !important;
+}
+body#phpbb #page-header .headerbar:before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 28px !important;
+  bottom: 28px !important;
+  width: 3px !important;
+  background: var(--nt-accent) !important;
+}
+body#phpbb #page-header .headerbar:after {
+  right: 34px !important;
+  bottom: 22px !important;
+  font-size: 8px !important;
+  letter-spacing: .34em !important;
+}
+
+/* Navigation: align links and search on one deliberate system */
+body#phpbb #page-header .navbar {
+  margin-top: 10px !important;
+  border-radius: 6px !important;
+  background: var(--nt-surface) !important;
+}
+body#phpbb #page-header .navbar > .inner {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 0 18px !important;
+  padding: 0 18px !important;
+}
+body#phpbb #page-header .navbar .navlinks {
+  flex: 1 1 620px !important;
+  min-height: 52px !important;
+  gap: 0 16px !important;
+  border: 0 !important;
+}
+body#phpbb #page-header .navbar .navlinks a {
+  min-height: 48px !important;
+  color: var(--nt-text-soft) !important;
+  font-size: 10px !important;
+  letter-spacing: .07em !important;
+}
+body#phpbb #page-header .navbar .navlinks a:hover {
+  color: var(--nt-text) !important;
+}
+body#phpbb #page-header #search-box {
+  float: none !important;
+  margin: 8px 0 8px auto !important;
+}
+body#phpbb #page-header #search-box input.inputbox {
+  width: 170px !important;
+  min-height: 34px !important;
+  box-sizing: border-box !important;
+  border-radius: 3px !important;
+  background: var(--nt-bg-elevated) !important;
+  color: var(--nt-text) !important;
+}
+
+/* Forumactif's native phpBB3 category and row classes */
+body#phpbb .forabg,
+body#phpbb .forumbg,
+body#phpbb table.forumline,
+body#phpbb .forumline {
+  color: var(--nt-text) !important;
+  background: var(--nt-surface) !important;
+  border: 1px solid var(--nt-line-strong) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--nt-shadow) !important;
+}
+body#phpbb .forumline td,
+body#phpbb .forumline tr,
+body#phpbb .row1,
+body#phpbb .row2,
+body#phpbb .row3,
+body#phpbb td.row1,
+body#phpbb td.row2,
+body#phpbb td.row3,
+body#phpbb .row1 over,
+body#phpbb .row2 over {
+  color: var(--nt-text-soft) !important;
+  background: var(--nt-surface) !important;
+  border-color: var(--nt-line) !important;
+}
+body#phpbb .forumline tr:hover td,
+body#phpbb .row1:hover,
+body#phpbb .row2:hover,
+body#phpbb td.row1:hover,
+body#phpbb td.row2:hover {
+  background: var(--nt-surface-2) !important;
+}
+body#phpbb th,
+body#phpbb .catHead,
+body#phpbb .cathead,
+body#phpbb .secondarytitle,
+body#phpbb .forumline th,
+body#phpbb .forabg .header,
+body#phpbb .forumbg .header {
+  color: var(--nt-text) !important;
+  background: var(--nt-surface-2) !important;
+  border-color: var(--nt-line-strong) !important;
+}
+body#phpbb .catBottom,
+body#phpbb .catbottom {
+  color: var(--nt-muted) !important;
+  background: var(--nt-surface) !important;
+  border-color: var(--nt-line) !important;
+}
+body#phpbb .forumtitle,
+body#phpbb .forumtitle a,
+body#phpbb .forumline a,
+body#phpbb .topiclist a {
+  color: var(--nt-text) !important;
+}
+body#phpbb .gen,
+body#phpbb .genmed,
+body#phpbb .gensmall,
+body#phpbb .forumline .gensmall {
+  color: var(--nt-text-soft) !important;
+}
+body#phpbb .forumline img,
+body#phpbb .forumline .row1 img,
+body#phpbb .forumline .row2 img { opacity: .92; }
+
+/* Keep the main content from inheriting pale theme panels */
+body#phpbb #content,
+body#phpbb #main,
+body#phpbb #main-content,
+body#phpbb #outer-wrapper,
+body#phpbb #wrapper,
+body#phpbb #container,
+body#phpbb #content-container,
+body#phpbb #content-container div {
+  background-color: transparent;
+}
+body#phpbb #main-content > table,
+body#phpbb #main-content table.forumline {
+  background: var(--nt-surface) !important;
+}
+body#phpbb #page-body a { text-decoration-thickness: 1px; }
+
+/* Smaller gap above forum statistics and index content */
+body#phpbb #page-body .h3,
+body#phpbb #page-body h2 { margin-top: 0; }
+body#phpbb #page-body .module { margin-bottom: 14px; }
+
+@media (max-width: 900px) {
+  body#phpbb #wrap {
+    width: calc(100% - 28px) !important;
+    margin: 12px auto 32px !important;
+  }
+  body#phpbb #page-header .headerbar { min-height: 160px !important; }
+  body#phpbb #page-header .headerbar > .inner { padding: 28px 30px !important; }
+  body#phpbb #page-header #site-title { font-size: clamp(32px, 7vw, 48px) !important; }
+  body#phpbb #page-header .navbar > .inner { display: block !important; }
+  body#phpbb #page-header .navbar .navlinks { min-height: 44px !important; }
+  body#phpbb #page-header #search-box { margin: 0 0 10px !important; }
+}
+@media (max-width: 600px) {
+  body#phpbb #wrap { width: calc(100% - 16px) !important; }
+  body#phpbb #page-header .headerbar { min-height: 135px !important; }
+  body#phpbb #page-header .headerbar > .inner { padding: 24px 20px !important; }
+  body#phpbb #page-header #site-title { font-size: 30px !important; letter-spacing: .09em !important; }
+  body#phpbb #page-header .headerbar:after { display: none !important; }
+  body#phpbb #page-header .navbar .navlinks { gap: 0 10px !important; }
+}
