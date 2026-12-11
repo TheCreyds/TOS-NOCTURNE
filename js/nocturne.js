@@ -204,6 +204,11 @@
 
   function addUserbar() {
     if (document.getElementById("nt-userbar")) return;
+    function esc(value) {
+      return String(value || "").replace(/[&<>"]/g, function (c) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+      });
+    }
     var toolbar = document.getElementById("fa_toolbar");
     var welcome = document.getElementById("fa_welcome");
     var name = welcome ? welcome.innerText.replace(/Bienvenido\/?a\s*/i, "").trim() : "";
@@ -249,7 +254,7 @@
     if (toolbar && toolbar.parentNode) toolbar.parentNode.insertBefore(node, toolbar.nextSibling);
     else document.body.insertBefore(node, document.body.firstChild);
 
-    if (avatarSource && !/pp-blank-thumb/i.test(avatarSource.src)) avatarSource.alt = name;
+    if (avatarSource && (!avatarSource.alt || avatarSource.alt.toLowerCase() === "avatar")) avatarSource.alt = name;
     if (!document.querySelector('script[data-nt-multiswitch]')) {
       var script = document.createElement("script");
       script.dataset.ntMultiswitch = "true";
