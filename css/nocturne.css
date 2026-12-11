@@ -1631,3 +1631,187 @@ body#phpbb .nt-forum-cover img {
 @media (max-width: 600px) {
   body#phpbb .nt-forum-cover { height: 156px; }
 }
+
+
+/* Community footer inspired by the reference forum, translated to NOCTURNE. */
+body#phpbb .nt-native-hidden { display: none !important; }
+body#phpbb #nt-community-board {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 16px;
+  color: var(--nt-text);
+}
+body#phpbb .nt-community-stats {
+  display: grid;
+  grid-template-columns: minmax(220px,1fr) 80px 80px minmax(260px,1.08fr);
+  align-items: stretch;
+  min-height: 176px;
+  border: 1px solid var(--nt-line);
+  background: rgba(12,11,14,.94);
+}
+body#phpbb .nt-community-welcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 26px 20px;
+}
+body#phpbb .nt-community-mark {
+  color: var(--nt-accent-hover);
+  font-size: 25px;
+  line-height: 1;
+}
+body#phpbb .nt-community-welcome div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+body#phpbb .nt-community-welcome strong {
+  color: var(--nt-accent-hover);
+  font: 600 14px "Playfair Display", Georgia, serif;
+  letter-spacing: .04em;
+}
+body#phpbb .nt-community-welcome small,
+body#phpbb .nt-community-count small {
+  color: var(--nt-muted);
+  font-size: 9px;
+}
+body#phpbb .nt-community-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 27px 4px;
+  border-left: 1px solid var(--nt-line);
+  text-align: center;
+}
+body#phpbb .nt-community-count strong {
+  color: var(--nt-text);
+  font: 600 20px "DM Sans", Arial, sans-serif;
+}
+body#phpbb .nt-community-latest {
+  padding: 20px 22px;
+  border-left: 1px solid var(--nt-line);
+}
+body#phpbb .nt-community-latest h3 {
+  margin: 0;
+  padding: 5px 0 15px;
+  border-bottom: 1px solid var(--nt-line);
+  color: var(--nt-accent-hover);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+body#phpbb .nt-community-latest p {
+  max-height: 100px;
+  margin: 16px 0 0;
+  overflow: auto;
+  color: var(--nt-text-soft);
+  font: 600 12px/1.8 "DM Sans", Arial, sans-serif;
+}
+body#phpbb .nt-community-latest a { color: var(--nt-accent-hover); text-decoration: none; }
+body#phpbb .nt-community-latest a:hover { color: var(--nt-text); }
+body#phpbb .nt-races {
+  padding: 16px;
+  border: 1px solid var(--nt-line-strong);
+  background: var(--nt-bg-elevated);
+}
+body#phpbb .nt-races h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 14px;
+  color: var(--nt-text);
+  font: 600 17px "Playfair Display", Georgia, serif;
+  letter-spacing: .38em;
+}
+body#phpbb .nt-races h2:before,
+body#phpbb .nt-races h2:after {
+  width: min(18vw,180px);
+  height: 1px;
+  content: "";
+  background: var(--nt-line-strong);
+}
+body#phpbb .nt-race-grid {
+  display: grid;
+  grid-template-columns: repeat(8,minmax(0,1fr));
+  gap: 8px;
+}
+body#phpbb .nt-race {
+  --race-accent: var(--nt-accent-hover);
+  display: flex;
+  min-width: 0;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 5px 11px;
+  border: 1px solid var(--nt-line);
+  background: var(--nt-surface);
+  color: var(--nt-text);
+  text-decoration: none;
+  transition: background var(--nt-transition), border-color var(--nt-transition), transform var(--nt-transition);
+}
+body#phpbb .nt-race:hover { transform: translateY(-2px); border-color: var(--race-accent); background: var(--nt-accent-soft); }
+body#phpbb .nt-race img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(53%) sepia(17%) saturate(608%) hue-rotate(287deg) brightness(91%);
+}
+body#phpbb .nt-race span {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--nt-text);
+  font: 600 9px "Playfair Display", Georgia, serif;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#phpbb .nt-race i { width: 30px; height: 1px; background: var(--race-accent); }
+body#phpbb .nt-race-vampiros { --race-accent:#9b344e; }
+body#phpbb .nt-race-licantropos { --race-accent:#7568b5; }
+body#phpbb .nt-race-hibridos { --race-accent:#4b9d78; }
+body#phpbb .nt-race-brujos { --race-accent:#b69b40; }
+body#phpbb .nt-race-cazadores { --race-accent:#b77439; }
+body#phpbb .nt-race-humanos { --race-accent:#b89fbc; }
+body#phpbb .nt-race-angeles { --race-accent:#6da8ba; }
+body#phpbb .nt-race-caidos { --race-accent:#98508f; }
+body#phpbb .nt-race:hover img { filter: none; }
+body#phpbb .nt-race-vampiros img { filter: brightness(0) saturate(100%) invert(24%) sepia(40%) saturate(2070%) hue-rotate(300deg) brightness(89%); }
+body#phpbb .nt-race-licantropos img { filter: brightness(0) saturate(100%) invert(47%) sepia(13%) saturate(1622%) hue-rotate(206deg) brightness(88%); }
+body#phpbb .nt-race-hibridos img { filter: brightness(0) saturate(100%) invert(52%) sepia(14%) saturate(1024%) hue-rotate(101deg) brightness(90%); }
+body#phpbb .nt-race-brujos img { filter: brightness(0) saturate(100%) invert(67%) sepia(21%) saturate(1005%) hue-rotate(10deg) brightness(88%); }
+body#phpbb .nt-race-cazadores img { filter: brightness(0) saturate(100%) invert(49%) sepia(45%) saturate(729%) hue-rotate(346deg) brightness(93%); }
+body#phpbb .nt-race-humanos img { filter: brightness(0) saturate(100%) invert(76%) sepia(8%) saturate(414%) hue-rotate(240deg) brightness(88%); }
+body#phpbb .nt-race-angeles img { filter: brightness(0) saturate(100%) invert(67%) sepia(16%) saturate(814%) hue-rotate(150deg) brightness(91%); }
+body#phpbb .nt-race-caidos img { filter: brightness(0) saturate(100%) invert(42%) sepia(17%) saturate(1075%) hue-rotate(253deg) brightness(92%); }
+body#phpbb .nt-community-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 14px;
+  border: 1px solid var(--nt-line-strong);
+  background: var(--nt-bg-elevated);
+  color: var(--nt-text-soft);
+  font-size: 10px;
+}
+body#phpbb .nt-community-session { gap: 20px; }
+body#phpbb .nt-community-login a { color: var(--nt-accent-hover); text-decoration: none; }
+body#phpbb .nt-community-login a:hover { color: var(--nt-text); }
+body#phpbb .nt-community-login form { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+@media (max-width: 900px) {
+  body#phpbb .nt-community-stats { grid-template-columns: minmax(0,1fr) 70px 70px; }
+  body#phpbb .nt-community-latest { grid-column: 1 / -1; border-top:1px solid var(--nt-line); border-left:0; }
+  body#phpbb .nt-race-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  body#phpbb .nt-community-stats { grid-template-columns: 1fr 64px 64px; }
+  body#phpbb .nt-community-welcome { padding:20px 12px; }
+  body#phpbb .nt-community-latest { padding:16px 14px; }
+  body#phpbb .nt-races { padding:12px 8px; }
+  body#phpbb .nt-race { min-height:90px; }
+  body#phpbb .nt-race span { font-size:8px; }
+}
