@@ -101,7 +101,7 @@
       .slice(0, 3).map(function (a) {
         var row = a.closest("li.row");
         var desc = row && row.querySelector(".dterm");
-        var meta = desc ? desc.innerText.replace(a.innerText, "").replace(/\\s+/g, " ").trim() : "";
+        var meta = desc ? desc.innerText.replace(a.innerText, "").replace(/\s+/g, " ").trim() : "";
         return linkCard(a.innerText.trim(), a.href, meta);
       }).join("");
 
@@ -164,7 +164,7 @@
           var forum = data && data.querySelector("a[href^='/f']");
           var author = data && data.querySelector("a[href^='/u']");
           var last = row.querySelector("dd.lastpost");
-          var date = last ? last.innerText.replace(/Últimos Mensajes/i, "").replace(/\\s+/g, " ").trim() : "";
+          var date = last ? last.innerText.replace(/Últimos Mensajes/i, "").replace(/\s+/g, " ").trim() : "";
           var meta = [forum && forum.innerText.trim(), author && author.innerText.trim(), date].filter(Boolean).join(" · ");
           var initials = title.innerText.trim().slice(0,1).toUpperCase();
           return '<a class="nt-topic-card" href="' + esc(title.href) + '">' +
@@ -292,8 +292,8 @@
         nativeNotifications.click();
       });
       var noticeObserver = new MutationObserver(function() {
-        var raw = nativeNotifications.innerText.replace(/\\s+/g, " ").trim();
-        var number = (raw.match(/\\(?\\d+\\)?/) || [""])[0].replace(/[()]/g, "");
+        var raw = nativeNotifications.innerText.replace(/\s+/g, " ").trim();
+        var number = (raw.match(/\(?\d+\)?/) || [""])[0].replace(/[()]/g, "");
         var badge = userNotice.querySelector("b");
         if (number && !badge) { badge = document.createElement("b"); userNotice.appendChild(badge); }
         if (badge) { badge.textContent = number; badge.hidden = !number; }
