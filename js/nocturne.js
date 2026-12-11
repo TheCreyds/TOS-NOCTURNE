@@ -32,7 +32,7 @@
     var button = document.createElement("button");
     button.type = "button";
     button.id = "nocturne-theme-toggle";
-    button.innerHTML = '<span aria-hidden="true">◐</span><span data-nocturne-label>Modo oscuro</span>';
+    button.innerHTML = '<svg class="nt-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="nt-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg><span data-nocturne-label>Modo oscuro</span>'
     button.addEventListener("click", function () {
       applyTheme(root.getAttribute("data-nocturne") === "light" ? "dark" : "light");
     });
@@ -41,6 +41,8 @@
     addDashboard();
     addCommunityBoard();
     addUserbar();
+    addCalendarWidget();
+    hideLegacyNavbar();
   }
 
 
@@ -202,6 +204,29 @@
     loadPosters();
   }
 
+  function hideLegacyNavbar() {
+    var legacy = document.querySelector("#page-header .navbar");
+    if (legacy) legacy.classList.add("nt-legacy-navbar");
+  }
+
+  function addCalendarWidget() {
+    var main = document.getElementById("main-content"), before = main && main.querySelector(".forabg");
+    if (!main || !before || document.getElementById("nt-calendar")) return;
+    var storageKey = "nocturne-calendar-events-v1", today = new Date(), shown = new Date(today.getFullYear(),today.getMonth(),1), selected = new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    var box = document.createElement("section"); box.id="nt-calendar"; box.setAttribute("aria-label","Calendario editable de la comunidad");
+    box.innerHTML='<header><div><span>AGENDA DE LA COMUNIDAD</span><h2>Calendario</h2></div><a href="/calendar">Calendario del foro ↗</a></header><div class="nt-cal-layout"><section class="nt-cal-month"><div class="nt-cal-controls"><button type="button" data-step="-1">‹</button><strong></strong><button type="button" data-step="1">›</button></div><div class="nt-cal-grid nt-cal-weekdays"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div><div class="nt-cal-grid nt-cal-days"></div></section><section class="nt-cal-editor"><h3></h3><div class="nt-cal-events"></div><form><label>Evento<input name="title" maxlength="80" required></label><label>Fecha<input name="date" type="date" required></label><label>Nota<textarea name="note" maxlength="240" rows="2"></textarea></label><button type="submit">Añadir evento</button><p>Los cambios se guardan en este navegador.</p></form></section></div>';
+    main.insertBefore(box,before);
+    var days=box.querySelector(".nt-cal-days"), label=box.querySelector(".nt-cal-controls strong"), form=box.querySelector("form"), list=box.querySelector(".nt-cal-events");
+    function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+    function read(){try{return JSON.parse(localStorage.getItem(storageKey)||"[]");}catch(e){return [];}}
+    function save(a){try{localStorage.setItem(storageKey,JSON.stringify(a));}catch(e){}}
+    function esc(s){return String(s||"").replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",\"\":\"&quot;\"}[c];});}
+    function drawEvents(){var all=read().filter(function(e){return e.date===key(selected);}); list.innerHTML=all.length?all.map(function(e){return '<article data-id="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+'<button type="button" data-edit>Editar</button><button type="button" data-remove>×</button></article>';}).join(""):'<p class="nt-cal-empty">No hay eventos para esta fecha.</p>'; list.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){var e=all.find(function(x){return x.id===b.parentNode.dataset.id;});form.elements.title.value=e.title;form.elements.note.value=e.note||"";form.dataset.edit=e.id;form.querySelector("[type=submit]").textContent="Guardar cambios";};}); list.querySelectorAll("[data-remove]").forEach(function(b){b.onclick=function(){var id=b.parentNode.dataset.id;save(read().filter(function(e){return e.id!==id;}));render();};});}
+    function render(){label.textContent=shown.toLocaleDateString("es-ES",{month:"long",year:"numeric"});days.innerHTML="";var first=new Date(shown.getFullYear(),shown.getMonth(),1),start=(first.getDay()+6)%7,total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate(),events=read();for(var i=0;i<start;i++){var blank=document.createElement("span");blank.className="is-blank";days.appendChild(blank);}for(var d=1;d<=total;d++){var dt=new Date(shown.getFullYear(),shown.getMonth(),d),k=key(dt),cell=document.createElement("button");cell.type="button";cell.textContent=d;cell.dataset.date=k;if(k===key(selected))cell.classList.add("is-selected");if(k===key(today))cell.classList.add("is-today");if(events.some(function(e){return e.date===k;}))cell.classList.add("has-event");cell.onclick=function(){selected=new Date(this.dataset.date+"T12:00:00");render();};days.appendChild(cell);}box.querySelector(".nt-cal-editor h3").textContent=selected.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});form.elements.date.value=key(selected);drawEvents();}
+    box.querySelectorAll("[data-step]").forEach(function(b){b.onclick=function(){shown.setMonth(shown.getMonth()+Number(b.dataset.step));render();};});
+    form.onsubmit=function(ev){ev.preventDefault();var id=form.dataset.edit,all=read(),item={id:id||String(Date.now()),title:form.elements.title.value.trim(),date:form.elements.date.value,note:form.elements.note.value.trim()};if(!item.title)return;save(id?all.map(function(e){return e.id===id?item:e;}):all.concat(item));form.reset();delete form.dataset.edit;form.querySelector("[type=submit]").textContent="Añadir evento";selected=new Date(item.date+"T12:00:00");shown=new Date(selected.getFullYear(),selected.getMonth(),1);render();};
+    render();
+  }
   function addUserbar() {
     if (document.getElementById("nt-userbar")) return;
     function esc(value) {
@@ -230,7 +255,8 @@
       settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1A8 8 0 0 1 7.4 13l-1.7-.8.9-2.6 1.8.2a8 8 0 0 1 1.3-1.3l-.2-1.8 2.6-.9.8 1.7a8 8 0 0 1 1.8 0l.8-1.7 2.6.9-.2 1.8a8 8 0 0 1 1.3 1.3l1.8-.2.9 2.6-1.7.8a8 8 0 0 1-.7 2z"/></svg>',
       activity: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 3 3 6-7"/></svg>',
       exit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18h-8"/></svg>',
-      bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>'
+      bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>',
+      calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>'
     };
     function navLink(href, label, svg) {
       return '<a class="nt-userbar-icon" href="' + esc(href) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + svg + '</a>';
@@ -249,12 +275,21 @@
         navLink("/privmsg?folder=inbox", "Mensajes", icon.forum) +
         navLink("/profile?mode=editprofile&page_profil=preferences", "Preferencias", icon.settings) +
         navLink("/search?search_id=newposts", "Actividad reciente", icon.activity) +
+        navLink("/calendar", "Calendario", icon.calendar) +
         (logout ? navLink(logout.href, "Desconectarse", icon.exit) : navLink("/login?connexion", "Conectarse", icon.exit)) +
-      '</nav><a class="nt-userbar-notifications" href="/profile?mode=editprofile&page_profil=notifications">' + icon.bell +
+      '</nav><div class="nt-userbar-notice"><a class="nt-userbar-notifications" href="/profile?mode=editprofile&page_profil=notifications">' + icon.bell +
         '<span>' + esc(notifyText.replace(/\(?\d+\)?/, "").trim() || "NOTIFICACIONES") + '</span>' +
-        (notifyCount ? '<b>' + esc(notifyCount.replace(/[()]/g, "")) + '</b>' : '') + '</a>';
+        (notifyCount ? '<b>' + esc(notifyCount.replace(/[()]/g, "")) + '</b>' : '') + '</a></div>';
     if (toolbar && toolbar.parentNode) toolbar.parentNode.insertBefore(node, toolbar.nextSibling);
     else document.body.insertBefore(node, document.body.firstChild);
+
+    var nativeNotifications = document.getElementById("fa_notifications");
+    var noticeBox = node.querySelector(".nt-userbar-notice");
+    if (nativeNotifications && noticeBox) {
+      nativeNotifications.classList.add("nt-userbar-notifications");
+      noticeBox.appendChild(nativeNotifications);
+      ["notif_list", "live_notif"].forEach(function(id) { var el = document.getElementById(id); if (el) noticeBox.appendChild(el); });
+    }
 
     function syncIdentity() {
       var currentWelcome = document.getElementById("fa_welcome");
