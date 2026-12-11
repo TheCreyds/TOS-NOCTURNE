@@ -61,13 +61,7 @@
     function decorateForumImages() {
       var covers = [
         "photo-1519501025264-65ba15a82390",
-        "photo-1494438639946-1ebd1d20bf85",
-        "photo-1523050854058-8df90110c9f1",
-        "photo-1519608487953-e999c86e7455",
-        "photo-1518005020951-eccb494ad742",
-        "photo-1497366811353-6870744d04b2",
-        "photo-1500530855697-b586d89ba3ee",
-        "photo-1518837695005-2083093ee35b"
+        "photo-1494438639946-1ebd1d20bf85"
       ];
       var rows = Array.from(main.querySelectorAll("ul.topiclist.forums > li.row"));
       rows.forEach(function(row, index) {
@@ -77,9 +71,8 @@
         var label = title.innerText.trim();
         var key = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
         var photo = /busqueda|archivo|baul|biblioteca|registro/.test(key) ? "photo-1494438639946-1ebd1d20bf85" :
-          /movil|telefono|celular/.test(key) ? "photo-1511707171634-5f897ff02aa9" :
-          /instagram|fotografia|fotos/.test(key) ? "photo-1516035069371-29a1b244cc32" :
-          /universidad|university|campus|facultad/.test(key) ? "photo-1523050854058-8df90110c9f1" :
+          /movil|telefono|celular|los angeles|downtown|ciudad|calle|centro|universidad|university|campus|facultad/.test(key) ? "photo-1519501025264-65ba15a82390" :
+          /instagram|fotografia|fotos|busqueda|archivo|baul|biblioteca|registro/.test(key) ? "photo-1494438639946-1ebd1d20bf85" :
           /los angeles|downtown|ciudad|calle|centro/.test(key) ? "photo-1519501025264-65ba15a82390" :
           covers[index % covers.length];
         var cover = document.createElement("a");
@@ -88,6 +81,11 @@
         cover.setAttribute("aria-label", "Explorar " + label);
         cover.innerHTML = '<img loading="lazy" alt="" src="https://images.unsplash.com/' + photo + '?auto=format&fit=crop&w=1000&q=82">' +
           '<span class="nt-forum-cover-label"><small>NOCTURNE · ZONA ' + String(index + 1).padStart(2, "0") + '</small><strong>' + esc(label) + '</strong></span>';
+        var coverImage = cover.querySelector("img");
+        coverImage.addEventListener("error", function() {
+          cover.classList.add("is-fallback");
+          coverImage.remove();
+        });
         info.parentNode.insertBefore(cover, info);
         row.classList.add("nt-has-forum-cover");
       });
